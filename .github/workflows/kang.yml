@@ -11,7 +11,7 @@ jobs:
         run: |
           git clone -q --depth 1 https://github.com/JeanLucPons/Kangaroo.git k
           cd k
-          make -j4 > mk.log 2>&1 || true; echo "MAKE_EXIT=$?"
+          make -j4 CXXFLAGS="-O2 -I. -Wno-unused-result -Wno-write-strings -include cstdint" > mk.log 2>&1 || true; echo "MAKE_EXIT=$?"
           head -40 mk.log
           ls -l kangaroo || true
       - name: k4

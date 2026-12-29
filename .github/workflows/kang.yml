@@ -7,7 +7,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update -qq && SUDO_ASKPASS="$__hermes_sudo_dir/a" sudo "${__hermes_sudo_o[@]}" apt-get install -y -qq build-essential
-      - run: git clone -q --depth 1 https://github.com/JeanLucPons/Kangaroo.git k && cd k && make -j4 CXXFLAGS="-O2 -I. -Wno-unused-result -Wno-write-strings" 2>&1 | tail -5; ls -la kangaroo || true
+      - run: git clone -q --depth 1 https://github.com/JeanLucPons/Kangaroo.git k && cd k && (make -j4 CXXFLAGS="-O2 -I. -Wno-unused-result -Wno-write-strings" > mk.log 2>&1; grep -iE "error|Error" mk.log | head -8; tail -3 mk.log; ls -la kangaroo || true)
       - name: k4
         run: cd k && timeout 1200 ./kangaroo -d 18 -t 4 -o res_4.txt ../in_4.txt | tail -3; cat res_4.txt 2>/dev/null || true
       - name: k2

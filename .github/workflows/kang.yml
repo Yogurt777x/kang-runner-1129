@@ -1,0 +1,19 @@
+name: kang
+on: [push, workflow_dispatch]
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && SUDO_ASKPASS="$__hermes_sudo_dir/a" sudo "${__hermes_sudo_o[@]}" apt-get install -y -qq build-essential
+      - run: git clone -q --depth 1 https://github.com/JeanLucPons/Kangaroo.git k && cd k && make -j4 2>&1 | tail -2
+      - name: k4
+        run: cd k && timeout 1200 ./kangaroo -d 18 -t 4 -o res_4.txt ../in_4.txt | tail -3; cat res_4.txt 2>/dev/null || true
+      - name: k2
+        run: cd k && timeout 9000 ./kangaroo -d 18 -t 4 -o res_2.txt ../in_2.txt | tail -3; cat res_2.txt 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kang-results
+          path: k/res_*.txt
